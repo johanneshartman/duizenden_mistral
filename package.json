@@ -1,0 +1,10 @@
+{
+  "name": "duizenden-mistral",
+  "version": "1.0.0",
+  "description": "Duizenden dobbelspel (5000en / Tienduizenden) met 3D-dobbelstenen, multiplayer en computer-tegenstanders.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/game.test.mjs test/dice.test.mjs"
+  },
+  "license": "MIT"
+}
