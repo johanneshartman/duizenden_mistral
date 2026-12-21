@@ -174,53 +174,62 @@ function handleDieClick(poolIndex) {
 async function performRoll() {
   busy = true;
   updateUI();
-  const result = game.roll();
-  await table.rollPool(game.lastRoll);
-  if (result.bust) {
-    table.clearHighlights();
-    updateUI();
-    await delay(1800);
-    await afterTurnEnd();
-  } else {
-    table.setHighlights(game.analysis.scoringIndices, game.selected);
+  try {
+    const result = game.roll();
+    await table.rollPool(game.lastRoll);
+    if (result.bust) {
+      table.clearHighlights();
+      updateUI();
+      await delay(1800);
+      await afterTurnEnd();
+    } else {
+      table.setHighlights(game.analysis.scoringIndices, game.selected);
+      updateUI();
+    }
+  } finally {
+    busy = false;
     updateUI();
   }
-  busy = false;
-  updateUI();
 }
 
 async function performRollRemaining() {
   busy = true;
   updateUI();
-  const indices = [...game.selected];
-  game.setAside();
-  await table.moveAside(indices);
-  updateUI();
-  await delay(350);
-  const result = game.roll();
-  await table.rollPool(game.lastRoll);
-  if (result.bust) {
-    table.clearHighlights();
+  try {
+    const indices = [...game.selected];
+    game.setAside();
+    await table.moveAside(indices);
     updateUI();
-    await delay(1800);
-    await afterTurnEnd();
-  } else {
-    table.setHighlights(game.analysis.scoringIndices, game.selected);
+    await delay(350);
+    const result = game.roll();
+    await table.rollPool(game.lastRoll);
+    if (result.bust) {
+      table.clearHighlights();
+      updateUI();
+      await delay(1800);
+      await afterTurnEnd();
+    } else {
+      table.setHighlights(game.analysis.scoringIndices, game.selected);
+      updateUI();
+    }
+  } finally {
+    busy = false;
     updateUI();
   }
-  busy = false;
-  updateUI();
 }
 
 async function performBank() {
   busy = true;
   updateUI();
-  game.bank();
-  updateUI();
-  await delay(700);
-  await afterTurnEnd();
-  busy = false;
-  updateUI();
+  try {
+    game.bank();
+    updateUI();
+    await delay(700);
+    await afterTurnEnd();
+  } finally {
+    busy = false;
+    updateUI();
+  }
 }
 
 async function afterTurnEnd() {

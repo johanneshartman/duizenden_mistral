@@ -183,6 +183,24 @@ test('blijft het na de playoff gelijk, dan is er gedeelde winst', () => {
   assert.deepEqual(game.winners.sort(), [0, 1]);
 });
 
+test('lastRoll bevat de afdobbelworp na afdobben aan het begin van een beurt', () => {
+  const game = newGame({ rng: seqRng([2, 3, 4, 6, 2, 3]) });
+  const result = game.roll();
+  assert.equal(result.bust, true);
+  assert.deepEqual(game.lastRoll, [2, 3, 4, 6, 2, 3]);
+  assert.equal(game.current, 1);
+});
+
+test('lastRoll bevat de afdobbelworp na afdobben midden in een beurt', () => {
+  const game = newGame({ rng: seqRng([1, 1, 2, 3, 4, 6, 2, 3, 4, 6]) });
+  game.roll();
+  const result = game.rollRemaining();
+  assert.equal(result.bust, true);
+  assert.deepEqual(game.lastRoll, [2, 3, 4, 6]);
+  assert.equal(game.turnPoints, 0);
+  assert.equal(game.current, 1);
+});
+
 test('computer kiest een geldige actie', () => {
   const game = newGame({ rng: seqRng([1, 1, 2, 3, 4, 6]) });
   assert.equal(aiChooseAction(game), 'roll');

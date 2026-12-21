@@ -123,7 +123,6 @@ export class Game {
     this.turnNumber += 1;
     this.turnPoints = 0;
     this.pool = [];
-    this.lastRoll = [];
     this.asideDice = [];
     this.selected = new Set();
     this.analysis = null;

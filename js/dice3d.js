@@ -178,11 +178,14 @@ export class DiceTable {
   }
 
   async rollPool(values) {
+    if (values.length === 0) return;
     while (this.poolDice.length < values.length && this.asideDiceList.length > 0) {
       this.poolDice.push(this.asideDiceList.shift());
     }
     const animations = [];
-    this.poolDice.forEach((die, slot) => {
+    const count = Math.min(this.poolDice.length, values.length);
+    for (let slot = 0; slot < count; slot += 1) {
+      const die = this.poolDice[slot];
       die.selected = false;
       this.setDieHighlight(die, 'none');
       animations.push(this.animateDie(die, {
@@ -192,7 +195,7 @@ export class DiceTable {
         delay: slot * 0.07,
         roll: true,
       }));
-    });
+    }
     await Promise.all(animations);
   }
 
