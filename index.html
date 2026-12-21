@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duizenden — 5000en &amp; Tienduizenden</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎲</text></svg>" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1>🎲 Duizenden</h1>
+      <span id="target-label" class="target-label"></span>
+      <button id="rules-btn" class="ghost">Spelregels</button>
+    </header>
+
+    <main>
+      <section id="setup-screen" class="screen">
+        <div class="panel">
+          <h2>Spel instellen</h2>
+          <fieldset class="variant-picker">
+            <legend>Kies je variant</legend>
+            <label class="variant-card">
+              <input type="radio" name="target" value="5000" />
+              <span class="variant-title">5000en</span>
+              <span class="variant-subtitle">Snel spel, doel 5.000 punten</span>
+            </label>
+            <label class="variant-card">
+              <input type="radio" name="target" value="10000" checked />
+              <span class="variant-title">Tienduizenden</span>
+              <span class="variant-subtitle">Klassiek, doel 10.000 punten</span>
+            </label>
+          </fieldset>
+
+          <label class="field">
+            Aantal spelers
+            <select id="player-count">
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+            </select>
+          </label>
+
+          <div id="player-rows" class="player-rows"></div>
+
+          <button id="start-btn" class="primary big">Start spel</button>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen" hidden>
+        <div id="players" class="players"></div>
+        <div id="table-wrap">
+          <div id="dice-canvas"></div>
+        </div>
+        <div id="controls" class="panel">
+          <div id="status" class="status"></div>
+          <div id="turn-info" class="turn-info"></div>
+          <div class="buttons">
+            <button id="roll-btn" class="primary">Worpen</button>
+            <button id="reroll-btn" class="primary">Doorrollen</button>
+            <button id="bank-btn" class="gold">Noteren</button>
+          </div>
+          <div id="log" class="log"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="rules-modal" class="modal" hidden>
+    <div class="modal-content">
+      <h2>Spelregels Duizenden</h2>
+      <p>Duizenden (ook wel <strong>5000en</strong> of <strong>Tienduizenden</strong>) wordt gespeeld met zes dobbelstenen. Het doel is om als eerste <strong>5.000</strong> (5000en) of <strong>10.000</strong> (Tienduizenden) punten te halen.</p>
+      <h3>Beurtverloop</h3>
+      <ol>
+        <li>Gooi met alle stenen in het spel (aan het begin van je beurt: 6).</li>
+        <li>Leg scorende dobbelstenen apart en rol verder met de overgebleven stenen — of noteer je punten.</li>
+        <li>Noteren mag pas als je beurt <strong>minimaal 350 punten</strong> waard is.</li>
+        <li>Gooi je in een worp <strong>geen scorende steen</strong>, dan ben je afgedobbeld: alle punten van die beurt zijn verloren.</li>
+        <li>Heb je met alle stenen gescoord (volle bak), dan mag je alle zes opnieuw gooien.</li>
+      </ol>
+      <h3>Puntentelling</h3>
+      <table class="score-table">
+        <tr><td>Losse 1</td><td>100</td></tr>
+        <tr><td>Losse 5</td><td>50</td></tr>
+        <tr><td>Drie enen</td><td>1.000</td></tr>
+        <tr><td>Drie gelijk (2 t/m 6)</td><td>ogen × 100</td></tr>
+        <tr><td>Vier gelijk</td><td>2× het drietal</td></tr>
+        <tr><td>Vijf gelijk</td><td>4× het drietal</td></tr>
+        <tr><td>Zes gelijk</td><td>8× het drietal</td></tr>
+        <tr><td>Straat (1 t/m 6)</td><td>1.500</td></tr>
+        <tr><td>Drie paren</td><td>1.500</td></tr>
+      </table>
+      <h3>Einde van het spel</h3>
+      <p>Iemand haalt het doel → alle andere spelers krijgen nog één laatste beurt. De hoogste eindscore wint. Bij gelijkspel spelen de koplopers een playoff; blijft het daarna gelijk, dan is er gedeelde winst.</p>
+      <p class="muted">Huisregels verschillen per groep; deze app gebruikt de hierboven genoemde telling.</p>
+      <button id="rules-close" class="primary">Sluiten</button>
+    </div>
+  </div>
+
+  <div id="gameover-modal" class="modal" hidden>
+    <div class="modal-content" id="gameover-content"></div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
